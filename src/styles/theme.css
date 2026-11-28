@@ -1,0 +1,131 @@
+:root {
+  /* --- Color: burgundy / gold / milk / ink ---
+     --burgundy-900 is the exact background color sampled from the FeeLuxe
+     logo file (rgb 74,6,22) - every other shade is derived to sit
+     consistently around that anchor. */
+  --burgundy-900: #4a0616;
+  --burgundy-800: #5c0a1d;
+  --burgundy-700: #7a1026;
+  --burgundy-600: #8c1830;
+  --burgundy-500: #a3253f;
+  --burgundy-100: #f2dde1;
+
+  --gold-500: #c9a227;
+  --gold-400: #d6b545;
+  --gold-300: #e4c766;
+  --gold-100: #f4e6b8;
+
+  --ink-900: #1a1512;
+  --ink-700: #362e29;
+  --ink-500: #6b6058;
+  --ink-300: #a89d93;
+
+  --milk-50: #ffffff;
+  --milk-100: #faf5eb;
+  --milk-200: #f2e9d8;
+
+  --success: #2f6b3f;
+  --error: #a3283c;
+
+  /* --- Type --- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* --- Layout --- */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --max-width: 1240px;
+  --header-height: 76px;
+
+  /* --- Shadow --- */
+  --shadow-card: 0 1px 3px rgba(26, 21, 18, 0.08), 0 8px 24px rgba(26, 21, 18, 0.06);
+  --shadow-lifted: 0 4px 8px rgba(26, 21, 18, 0.1), 0 16px 40px rgba(26, 21, 18, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--milk-100);
+}
+
+body {
+  background: var(--milk-100);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink-900);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+/* Visible keyboard focus everywhere - accessibility floor, not optional */
+:focus-visible {
+  outline: 2px solid var(--burgundy-700);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- Signature element: the stitch-line divider, a nod to tailoring --- */
+.stitch-line {
+  border: none;
+  height: 1px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--gold-500) 0,
+    var(--gold-500) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  margin: 0;
+}
+
+.stitch-line--dark {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--gold-300) 0,
+    var(--gold-300) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.price {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
